@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Kaavya 🎂</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #080914;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.card {
+    width: 92%;
+    max-width: 500px;
+    padding: 35px 25px;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 70px rgba(0,0,0,0.5);
+}
+
+.small {
+    font-size: 12px;
+    letter-spacing: 3px;
+    opacity: 0.65;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: 48px;
+    margin: 20px 0;
+}
+
+h2 {
+    font-size: 30px;
+}
+
+p {
+    color: #ddd;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.gift {
+    font-size: 80px;
+    cursor: pointer;
+    animation: float 2s infinite;
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.message {
+    min-height: 190px;
+    text-align: left;
+}
+
+.final {
+    font-size: 45px;
+    font-weight: bold;
+    text-shadow: 0 0 30px #ff9ec4;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FIRST SCREEN -->
+
+<div class="screen active" id="screen1">
+
+<div class="card">
+
+<div class="small">
+A tiny surprise
+</div>
+
+<h1>
+Hey Kaavya… 👀
+</h1>
+
+<p>
+Finally… it's August 22 🎂<br><br>
+I made something for you.
+</p>
+
+<button onclick="next(2)">
+Open it →
+</button>
+
+</div>
+
+</div>
+
+
+<!-- GIFT -->
+
+<div class="screen" id="screen2">
+
+<div class="card">
+
+<div class="small">
+Something is waiting
+</div>
+
+<h2>
+This is only for you 🔐
+</h2>
+
+<p>
+Tap the gift.
+</p>
+
+<div class="gift" onclick="openGift()">
+🎁
+</div>
+
+<p id="hint">
+Go on… 👀
+</p>
+
+</div>
+
+</div>
+
+
+<!-- MEMORIES -->
+
+<div class="screen" id="screen3">
+
+<div class="card">
+
+<div class="small">
+Memories
+</div>
+
+<h2>
+A few things worth remembering 📸
+</h2>
+
+<p>
+Your photos will go here.
+</p>
+
+<p style="font-size:50px;">
+📸 🫶 😂
+</p>
+
+<button onclick="next(4)">
+Continue →
+</button>
+
+</div>
+
+</div>
+
+
+<!-- MESSAGE -->
+
+<div class="screen" id="screen4">
+
+<div class="card">
+
+<div class="small">
+For Kaavya 💌
+</div>
+
+<h2>
+Okay… serious part.
+</h2>
+
+<p class="message" id="message">
+</p>
+
+<button onclick="next(5)">
+One last thing →
+</button>
+
+</div>
+
+</div>
+
+
+<!-- FINAL -->
+
+<div class="screen" id="screen5">
+
+<div class="card">
+
+<div class="small">
+Your day
+</div>
+
+<div class="final">
+
+HAPPY<br>
+BIRTHDAY<br>
+KAAVYA! 🎂
+
+</div>
+
+<p>
+I hope you have the best day ever. ❤️
+</p>
+
+<button onclick="confetti()">
+🎊 Make it rain
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+function next(number) {
+
+document.querySelectorAll(".screen")
+.forEach(screen => {
+
+screen.classList.remove("active");
+
+});
+
+document
+.getElementById("screen" + number)
+.classList.add("active");
+
+if(number === 4) {
+
+typeMessage();
+
+}
+
+}
+
+
+function openGift() {
+
+document.querySelector(".gift").innerHTML = "💖";
+
+document.getElementById("hint").innerHTML =
+"You found it… 👀";
+
+setTimeout(function() {
+
+next(3);
+
+}, 1000);
+
+}
+
+
+function typeMessage() {
+
+const text =
+"Happy birthday, Kaavya! 🫶 Even though we can't celebrate together in person, I wanted to make this little surprise for you. I hope today gives you a ridiculous amount of reasons to smile. Stay amazing, keep being you, and have the best birthday ever. ❤️";
+
+const element =
+document.getElementById("message");
+
+element.innerHTML = "";
+
+let i = 0;
+
+const typing = setInterval(function() {
+
+element.innerHTML += text[i];
+
+i++;
+
+if(i >= text.length) {
+
+clearInterval(typing);
+
+}
+
+}, 25);
+
+}
+
+
+function confetti() {
+
+const emojis = [
+"🎉",
+"✨",
+"💖",
+"🎂",
+"⭐"
+];
+
+for(let i = 0; i < 80; i++) {
+
+const piece =
+document.createElement("div");
+
+piece.innerHTML =
+emojis[
+Math.floor(
+Math.random() * emojis.length
+)
+];
+
+piece.style.position = "fixed";
+
+piece.style.left =
+Math.random() * 100 + "vw";
+
+piece.style.top = "-30px";
+
+piece.style.fontSize =
+(15 + Math.random() * 20) + "px";
+
+piece.style.zIndex = "999";
+
+document.body.appendChild(piece);
+
+const animation =
+piece.animate(
+
+[
+{
+transform: "translateY(0)"
+},
+
+{
+transform:
+"translateY(110vh) rotate(720deg)"
+}
+],
+
+{
+duration:
+2000 + Math.random() * 2000
+}
+
+);
+
+animation.onfinish = function() {
+
+piece.remove();
+
+};
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
